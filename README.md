@@ -43,6 +43,7 @@ cmake --build --preset=build-clang-debug
 ## 安装
 构建完成后，可执行文件位于`build/{preset-name}/bin/main`。
 也可使用`make install`（或`ninja install`）安装到系统目录（需配置`CMAKE_INSTALL_PREFIX`）。
+对于Arch用户，AUR上有现成软件包“vspolkit-bin”，可以直接使用yay等AUR助手安装
 
 ## 使用
 运行编译后的`main`程序即可启动认证代理。当系统中有权限请求时，会自动弹出认证窗口。
