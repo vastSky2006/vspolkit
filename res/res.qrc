@@ -1,0 +1,7 @@
+<!DOCTYPE RCC>
+<RCC>
+    <qresource prefix="/">
+        <file>icon/auth.svg</file>
+        <file>style/style.qss</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,109 @@
+{
+    "version": 8,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 23,
+        "patch": 0
+    },
+    "configurePresets": [
+        //:0)基类配置
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "PRESET_NAME": "${presetName}"
+            }
+        },
+        //:1)GCC Debug
+        {
+            "name": "gcc-debug",
+            "inherits": "base",
+            "displayName": "GCC Debug",
+            "description": "Debug build with GCC compiler",
+            "environment": {
+                "CC": "gcc",
+                "CXX": "g++"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "COMPILER_TYPE": "GCC",
+                "BUILD_MODE": "DEBUG",
+                "CMAKE_C_FLAGS": "-DDEBUG",
+                "CMAKE_CXX_FLAGS": "-DDEBUG"
+            }
+        },
+        //:2)GCC Release
+        {
+            "name": "gcc-release",
+            "inherits": "gcc-debug",
+            "displayName": "GCC Release",
+            "description": "Release build with GCC compiler",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "BUILD_MODE": "RELEASE",
+                "CMAKE_C_FLAGS": "-O3 -DRELEASE",
+                "CMAKE_CXX_FLAGS": "-O3 -DRELEASE"
+            }
+        },
+        //:3)Clang Debug
+        {
+            "name": "clang-debug",
+            "inherits": "base",
+            "displayName": "Clang Debug",
+            "description": "Debug build with Clang compiler",
+            "environment": {
+                "CC": "clang",
+                "CXX": "clang++"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "COMPILER_TYPE": "CLANG",
+                "BUILD_MODE": "DEBUG",
+                "CMAKE_C_FLAGS": "-DDEBUG",
+                "CMAKE_CXX_FLAGS": "-DDEBUG"
+            }
+        },
+        //:4)Clang Release
+        {
+            "name": "clang-release",
+            "inherits": "clang-debug",
+            "displayName": "Clang Release",
+            "description": "Release build with Clang compiler",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "BUILD_MODE": "RELEASE",
+                "CMAKE_C_FLAGS": "-O3 -DRELEASE",
+                "CMAKE_CXX_FLAGS": "-O3 -DRELEASE"
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "build-gcc-debug",
+            "configurePreset": "gcc-debug",
+            "displayName": "Build GCC Debug",
+            "configuration": "Debug"
+        },
+        {
+            "name": "build-gcc-release",
+            "configurePreset": "gcc-release",
+            "displayName": "Build GCC Release",
+            "configuration": "Release"
+        },
+        {
+            "name": "build-clang-debug",
+            "configurePreset": "clang-debug",
+            "displayName": "Build Clang Debug",
+            "configuration": "Debug"
+        },
+        {
+            "name": "build-clang-release",
+            "configurePreset": "clang-release",
+            "displayName": "Build Clang Release",
+            "configuration": "Release"
+        }
+    ]
+}

@@ -1,0 +1,18 @@
+#messageLabel {
+    font-size: 15px;
+}
+
+#errorLabel {
+    color: red;
+    font-weight: bold;
+}
+
+#userLabel {
+    color: grey;
+}
+
+.QLineEdit {
+    border: 1px solid grey;
+    border-radius: 5px;
+    padding: 3px;
+}

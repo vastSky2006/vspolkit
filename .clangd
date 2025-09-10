@@ -1,0 +1,29 @@
+CompileFlags:
+  Add:
+    - "-Wall"
+    - "-Wextra"
+    - "-std=c++23"     
+    - "-isystem/usr/include/c++/15.1.1"                     
+---
+Diagnostics:
+    ClangTidy:
+        Add: ["*"]
+        Remove:
+        [
+            abseil*,
+            altera*,
+            fuchsia*,
+            llvmlib*,
+            zircon*,
+            google*,
+            readability-math-missing-parentheses,
+            readability-identifier-length,
+            cppcoreguidelines-pro-bounds-pointer-arithmetic,
+            readability-function-cognitive-complexity,
+            cppcoreguidelines-owning-memory,
+            bugprone-easily-swappable-parameters,
+            readability-redundant-access-specifiers,
+            modernize-use-trailing-return-type
+        ]
+        CheckOptions:
+            WarnOnFloatingPointNarrowingConversion: true

@@ -1,0 +1,107 @@
+---
+# 基础格式配置
+UseTab: Never # 制表符策略
+TabWidth: 4 # 制表符宽度（列数）
+IndentWidth: 4 # 缩进宽度（列数）
+AccessModifierOffset: -4 # 访问修饰符缩进偏移量（负数表示左移）
+ColumnLimit: 160 # 单行最大列宽限制（0表示无限制）
+Standard: Latest # 语言标准
+
+# 大括号样式
+BreakBeforeBraces: Attach # 大括号样式
+AllowShortBlocksOnASingleLine: Never # 短代码块单行显示
+KeepEmptyLinesAtTheStartOfBlocks: false # 保留块起始空行
+MaxEmptyLinesToKeep: 1 # 保留的最大连续空行数
+
+# 函数格式
+AllowAllParametersOfDeclarationOnNextLine: false # 函数参数换行
+BinPackParameters: true # 函数参数打包
+BinPackArguments: true # 函数调用参数打包
+AllowShortFunctionsOnASingleLine: None # 短函数单行
+AlwaysBreakAfterDefinitionReturnType: None # 定义返回类型后换行
+AlwaysBreakAfterReturnType: None # 声明返回类型后换行
+IndentWrappedFunctionNames: false # 折行函数名缩进
+
+# 控制语句
+AllowShortIfStatementsOnASingleLine: Never # 单行if语句
+AllowShortLoopsOnASingleLine: false # 单行循环
+AllowShortCaseLabelsOnASingleLine: false # 单行case标签
+BreakBeforeTernaryOperators: false # 三元运算符前换行
+SpaceBeforeParens: ControlStatements # 括号前空格
+
+# 对齐设置
+AlignOperands: Align # 操作数对齐
+AlignTrailingComments: true # 尾随注释对齐
+AlignAfterOpenBracket: Align # 开括号后对齐
+AlignEscapedNewlines: Left # 转义换行符对齐
+AlignConsecutiveAssignments: AcrossEmptyLinesAndComments # 连续赋值对齐
+AlignConsecutiveDeclarations: AcrossEmptyLinesAndComments # 连续声明对齐
+
+# 类与对象
+BreakConstructorInitializers: BeforeComma # 构造初始化换行
+SpaceBeforeCtorInitializerColon: true # 构造初始化冒号前空格
+SpaceBeforeInheritanceColon: true # 继承列表冒号前空格
+BreakBeforeInheritanceComma: false # 继承列表逗号前换行
+ConstructorInitializerIndentWidth: 8 # 构造初始化缩进宽度
+ConstructorInitializerAllOnOneLineOrOnePerLine: false # 构造初始化单行规则
+
+# 模板与泛型
+AlwaysBreakTemplateDeclarations: Yes # 模板声明换行
+SpaceAfterTemplateKeyword: false # template关键字后空格
+
+# 指针与引用
+PointerAlignment: Left # 指针符号位置
+DerivePointerAlignment: false # 自动推断指针对齐
+
+# 空格规则
+SpaceBeforeAssignmentOperators: true # 赋值运算符前空格
+SpaceInEmptyParentheses: false # 空括号内空格
+SpacesInParentheses: false # 括号内空格
+SpacesInSquareBrackets: false # 方括号内空格
+SpacesInAngles: Never # 尖括号内空格
+SpaceBeforeRangeBasedForLoopColon: true # 范围for循环冒号前空格
+SpaceAfterCStyleCast: false # C风格转换后空格
+SpacesInCStyleCastParentheses: false # C风格转换括号内空格
+
+# 字符串处理
+BreakStringLiterals: false # 字符串字面量换行
+AlwaysBreakBeforeMultilineStrings: true # 多行字符串前换行
+
+# 预处理指令
+IndentPPDirectives: None # 预处理指令缩进
+CommentPragmas: "^ IWYU pragma:" # 注释pragma正则表达式
+
+# 命名空间
+NamespaceIndentation: All # 命名空间缩进
+CompactNamespaces: true # 压缩命名空间
+FixNamespaceComments: true # 修复命名空间注释
+
+# 注释处理
+ReflowComments: true # 重排注释
+SpacesBeforeTrailingComments: 1 # 尾随注释前空格数
+
+# 包含文件
+IncludeBlocks: Preserve # 包含块分组
+IncludeCategories: # 包含文件分类规则
+  - Regex: "^<system>" # 系统头文件
+    Priority: 1 # 优先级（数值越大优先级越高）
+  - Regex: '^"project/"' # 项目头文件
+    Priority: 2
+  - Regex: ".*" # 其他头文件
+    Priority: 3
+SortIncludes: CaseSensitive # 排序#include
+SortUsingDeclarations: true # 排序using声明
+
+# 特殊语法
+Cpp11BracedListStyle: true # C++11大括号列表样式
+IndentCaseLabels: true # case标签缩进
+IndentGotoLabels: false # goto标签缩进
+BreakBeforeBinaryOperators: None # 二元操作符前换行
+ContinuationIndentWidth: 8 # 续行缩进宽度
+SpaceInEmptyBlock: false # 空块内空格
+
+# 实验性功能
+ExperimentalAutoDetectBinPacking: false # 自动检测打包
+DisableFormat: false # 禁用格式化
+MacroBlockBegin: "// @formatter:off" # 宏块起始标记
+MacroBlockEnd: "// @formatter:on" # 宏块结束标记

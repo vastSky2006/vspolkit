@@ -1,0 +1,39 @@
+{
+    "configurations": [
+        {
+            "name": "GDB",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/main",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "MIMode": "gdb",
+            "visualizerFile": "/home/VastSky/.config/Code/User/workspaceStorage/5c7903612516fc7246cc100f7278facc/tonka3000.qtvsctools/qt.natvis.xml",
+            "setupCommands": [
+                {
+                    "description": "禁止自动加载 Qt 共享库符号",
+                    "text": "set auto-solib-add off",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "LLDB",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/main",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "initCommands": [
+                "settings set target.load-script-from-symbol-file false",
+                "settings set target.preload-symbols false",
+                "process handle SIGUSR1 SIGUSR2 SIGSTOP -n true -p true -s false"
+            ],
+            "postRunCommands": [
+                "target modules load --file main"
+            ]
+        }
+    ]
+}
