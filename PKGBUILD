@@ -10,7 +10,7 @@ license=('LGPL-3.0')
 depends=('qt6-base' 'qt6-svg' 'polkit-qt6')
 
 source=("$url/releases/download/v$pkgver/vspolkit-v$pkgver")
-sha256sums=('60f7e087592bb5d1ac6147261625805db19a1d085e088641d2428ba051646aa6')
+sha256sums=('9345ac62d2e2c77b5139ab778e2f21fe0b489991276fb50cabf168d13559b45f')
 
 package() {
     install -Dm755 "$srcdir/vspolkit-v$pkgver" "$pkgdir/usr/lib/vspolkit"
